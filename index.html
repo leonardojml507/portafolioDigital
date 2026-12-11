@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portafolio Digital en Excel — Seminario 1 | Leonardo Montenegro</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --text: #162032;
+      --muted: #556278;
+      --primary: #1b365d;
+      --accent: #0f766e;
+      --accent-soft: #e6f4f1;
+      --border: #dfe5ee;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #24477a 100%);
+      color: #fff;
+      padding: 2.5rem 1.5rem;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .header-info {
+      flex: 1 1 520px;
+    }
+
+    .logo-box {
+      background: #ffffff;
+      padding: 0.65rem 1rem;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(10, 20, 40, 0.22);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-box img {
+      display: block;
+      height: 58px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      margin-bottom: 0.25rem;
+    }
+
+    .meta-line {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #a7f3d0;
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.02em;
+    }
+
+    .subtitle {
+      color: #dbe6f6;
+      max-width: 760px;
+      font-size: 1rem;
+    }
+
+    main {
+      padding: 2rem 1.5rem 3.5rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(22, 32, 50, 0.04);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 0.45rem;
+      color: var(--primary);
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .sheets-list {
+      font-size: 0.82rem;
+      color: var(--text);
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 0.6rem 0.75rem;
+      margin-bottom: 1rem;
+      border: 1px solid #edf1f7;
+    }
+
+    .actions {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 14px;
+      max-width: 680px;
+      width: 100%;
+      padding: 1.5rem;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+
+    .close-btn {
+      background: #eef2f6;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .modal ul {
+      margin: 0.75rem 0 1.25rem 1.25rem;
+    }
+
+    .modal li {
+      margin-bottom: 0.4rem;
+      font-size: 0.93rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div class="header-info">
+          <span class="badge">ISAE UNIVERSIDAD · SEMINARIO 1 · PORTAFOLIO EN EXCEL</span>
+          <h1>Leonardo Montenegro</h1>
+          <p class="meta-line">Cédula: 8-914-779 · ISAE Universidad</p>
+          <p class="subtitle">
+            Compendio de talleres prácticos desarrollados en Excel abarcando estadística descriptiva,
+            limpieza y procesos ETL, modelado dimensional, visualización ejecutiva y analítica predictiva.
+          </p>
+        </div>
+        <div class="logo-box">
+          <img src="logo-isae.png" alt="Logo ISAE Universidad" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="Filtrar proyectos">
+        <button class="filter-btn active" data-filter="all">Todos (6)</button>
+        <button class="filter-btn" data-filter="etl">Estadística y ETL</button>
+        <button class="filter-btn" data-filter="bi">Modelado, BI y Predicción</button>
+      </div>
+    </div>
+
+    <div class="grid" id="projects-grid"></div>
+  </main>
+
+  <div class="modal-backdrop" id="modal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <span class="tag" id="modal-tag"></span>
+          <h2 id="modal-title" style="margin-top: 0.35rem;"></h2>
+        </div>
+        <button class="close-btn" id="close-modal" aria-label="Cerrar">&times;</button>
+      </div>
+      <p id="modal-desc" style="color: var(--muted); margin-bottom: 0.75rem;"></p>
+      <strong>Puntos clave desarrollados:</strong>
+      <ul id="modal-highlights"></ul>
+      <div class="actions" id="modal-actions"></div>
+    </div>
+  </div>
+
+  <footer>
+    Leonardo Montenegro · Cédula: 8-914-779 — ISAE Universidad · Seminario 1
+  </footer>
+
+  <script>
+    const projects = [
+      {
+        id: "u1",
+        unit: "Unidad 1",
+        category: "etl",
+        categoryLabel: "Estadística Descriptiva",
+        title: "Principios de Estadística",
+        summary: "Indicadores centrales y de dispersión sobre 100 colaboradores y tabla de contingencia por modalidad y satisfacción.",
+        sheets: ["Parte I - Descriptiva", "Parte II - Relación Variables"],
+        file: "archivos/Unidad_1_Seminario_1_Principios_de_Estadistica-Leonardo Montenegro.xlsx",
+        highlights: [
+          "Cálculo dinámico de media (87.83), mediana (88), moda (85) y desviación estándar en muestra de n = 100.",
+          "Segmentación comparativa entre Semestre I (n = 50) y Semestre II (n = 50).",
+          "Clasificación de 5 variables cualitativas y 5 cuantitativas, más tabla de contingencia de 20 colaboradores."
+        ]
+      },
+      {
+        id: "u2",
+        unit: "Unidad 2",
+        category: "etl",
+        categoryLabel: "Limpieza y Analítica",
+        title: "Analítica Descriptiva — Béisbol Mayor 2026",
+        summary: "Limpieza, estandarización y análisis descriptivo de partidos del Campeonato Nacional de Béisbol Mayor 2026.",
+        sheets: ["1. Datos Transformados", "2. Análisis Descriptivo", "3. Gestión de Fuentes"],
+        file: "archivos/Unidad_2_Seminario_1_Beisbol- Leonardo Montenegro.xlsx",
+        highlights: [
+          "Bitácora de 7 acciones de calidad: depuración de 137 filas a 132 encuentros válidos (5 cancelados excluidos).",
+          "Homologación de 12 equipos y 12 estadios, extrayendo carreras, ganador, perdedor y diferencia.",
+          "Tabla de posiciones, frecuencia por estadio y comparativa histórica 2024–2026 con palmarés 2016–2025."
+        ]
+      },
+      {
+        id: "u3",
+        unit: "Unidad 3",
+        category: "etl",
+        categoryLabel: "Procesos ETL y EDA",
+        title: "Procesos ETL y Gestión de Datos",
+        summary: "Consolidación, auditoría de calidad y análisis exploratorio de 8 archivos CSV con 78,206 registros totales.",
+        sheets: ["1. Resumen ETL y EDA", "2. Repositorio Integrado", "3. Clientes Normalizados"],
+        file: "archivos/Unidad_3_Seminario_1_ETL-Leonardo Montenegro.xlsx",
+        highlights: [
+          "Verificación de nulos, duplicados e integridad referencial (100%) en customers, products, suppliers, orders, order_items, payment, shipments y reviews.",
+          "Detección de 10 teléfonos repetidos en clientes y 2 líneas con precio 0.00 en order_items.",
+          "Análisis por categoría de producto (Electronics, Home & Kitchen, Accessories, Furniture) y tabla normalizada de clientes."
+        ]
+      },
+      {
+        id: "u4",
+        unit: "Unidad 4",
+        category: "bi",
+        categoryLabel: "Modelado Dimensional",
+        title: "Modelos en Estrella y Copo de Nieve",
+        summary: "Diseño dimensional para inteligencia de negocios con FACT_VENTAS y dimensiones de cliente, producto, fecha, pago y envío.",
+        sheets: ["1. Modelo Estrella y Analisis", "2. Modelo Copo de Nieve", "3. Datos Poblados"],
+        file: "archivos/Unidad_4_Seminario_1 - Leonardo Montenegro.xlsx",
+        highlights: [
+          "Definición de FACT_VENTAS (20,000 registros) y dimensiones clave del negocio.",
+          "Comparativa estructurada entre esquema en estrella y copo de nieve (uniones, redundancia y velocidad).",
+          "Muestra poblada de registros en FACT_VENTAS con cálculo de importe por línea."
+        ]
+      },
+      {
+        id: "u5",
+        unit: "Unidad 5",
+        category: "bi",
+        categoryLabel: "Visualización y BI",
+        title: "Dashboard Ejecutivo y Gráficas",
+        summary: "Tablero ejecutivo con KPIs financieros, satisfacción de clientes y gráficos nativos de Excel.",
+        sheets: ["Datos y Graficos", "Dashboard Ejecutivo"],
+        file: "archivos/Unidad_5_Seminario_1_Dashboard_graficas-Leonardo Montenegro.xlsx",
+        highlights: [
+          "KPIs de Ingreso Bruto ($42,495,704.81), Ingreso Completado ($34,023,125.72), calificación promedio (2.76) y 1,106 reseñas.",
+          "Gráficos nativos de ventas brutas vs. completadas por categoría, tendencia mensual, calificaciones y envíos por transportista.",
+          "Lectura ejecutiva orientada a cobranza, inventario, satisfacción y logística."
+        ]
+      },
+      {
+        id: "u6",
+        unit: "Unidad 6",
+        category: "bi",
+        categoryLabel: "Analítica Predictiva",
+        title: "Analítica Predictiva — Examen y Demanda",
+        summary: "Clasificación predictiva de aprobación en examen a 25 días y proyección de demanda trimestral del producto Monitor Stand.",
+        sheets: ["Parte I - Examen 25 Dias", "Parte II - Monitor Stand 2025"],
+        file: "archivos/Unidad_6_Seminario_1_Analitica_Predictiva-Leonardo Montenegro.xlsx",
+        highlights: [
+          "Seguimiento de 25 días previos al examen (13 Si / 12 No), con 2.34 h promedio de estudio, 54 temas repasados, 364 prácticas y 6.8 h de sueño.",
+          "Análisis histórico y proyección para Monitor Stand hacia el 4T 2025 (435 unidades proyectadas frente a una meta de 420 unidades: Se alcanza).",
+          "Evaluación de variables asociadas como precio promedio, pedidos, calificación y estacionalidad."
+        ]
+      }
+    ];
+
+    const grid = document.getElementById("projects-grid");
+    const modal = document.getElementById("modal");
+
+    function renderCards(filter = "all") {
+      const filtered = projects.filter(p => filter === "all" || p.category === filter);
+      grid.innerHTML = filtered.map(p => `
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span style="font-weight:700;font-size:0.85rem;color:var(--muted);">${p.unit}</span>
+              <span class="tag">${p.categoryLabel}</span>
+            </div>
+            <h2>${p.title}</h2>
+            <p>${p.summary}</p>
+            <div class="sheets-list">
+              <strong>Hojas:</strong> ${p.sheets.join(" · ")}
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn btn-outline" onclick="openModal('${p.id}')">Ver detalle</button>
+            <a class="btn btn-primary" href="${encodeURI(p.file)}" download>Descargar .xlsx</a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openModal(id) {
+      const p = projects.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById("modal-tag").textContent = `${p.unit} · ${p.categoryLabel}`;
+      document.getElementById("modal-tag").className = "tag";
+      document.getElementById("modal-title").textContent = p.title;
+      document.getElementById("modal-desc").textContent = p.summary;
+      document.getElementById("modal-highlights").innerHTML = p.highlights.map(h => `<li>${h}</li>`).join("");
+      document.getElementById("modal-actions").innerHTML =
+        `<a class="btn btn-primary" href="${encodeURI(p.file)}" download>Descargar Excel (.xlsx)</a>`;
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+    }
+
+    document.getElementById("close-modal").addEventListener("click", () => {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    });
+
+    modal.addEventListener("click", e => {
+      if (e.target === modal) {
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+      }
+    });
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderCards(btn.dataset.filter);
+      });
+    });
+
+    renderCards();
+  </script>
+</body>
+</html>
